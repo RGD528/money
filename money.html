@@ -42,18 +42,26 @@
   .big .lbl{font-size:13px; color:var(--sub)}
 
   /* 限额行 */
-  .lim{margin-top:12px}
-  .lim .head{display:flex; justify-content:space-between; font-size:13px; color:var(--sub)}
-  .lim .head b{color:var(--ink)}
+  .lim{margin-top:12px; padding:8px 10px 8px 12px;
+    border-left:3px solid rgba(140,120,90,.28); background:rgba(0,0,0,.02); border-radius:6px}
+  .lim .head{display:flex; justify-content:space-between; font-size:13.5px; color:#1c1c1c; font-weight:700; letter-spacing:.2px}
+  .lim .head span{color:#1c1c1c}
+  .lim .head b{color:#1c1c1c; font-weight:800}
   .track{
     height:9px; background:#eee8dd; border-radius:5px; overflow:hidden; margin-top:5px;
   }
   .track > i{display:block; height:100%; background:var(--accent); transition:width .2s}
   .track.warn > i{background:var(--warn)}
   .track.over > i{background:var(--danger)}
-  .lim .foot{font-size:12px; color:var(--sub); margin-top:4px}
-  .lim .foot.over{color:var(--danger); font-weight:bold}
-  .lim .foot.near{color:var(--warn)}
+  .lim .foot{font-size:12.5px; color:#1c1c1c; margin-top:4px; font-weight:700}
+  .lim .foot.over{color:#b3261e; font-weight:800}
+  .lim .foot.near{color:#a66a00}
+  .lim.over{background:rgba(179,38,30,.06); border-left-color:#b3261e}
+  .lim.over .head, .lim.over .head span, .lim.over .head b,
+  .lim.over .foot { color:#b3261e; }
+  .lim.near{background:rgba(201,138,0,.06); border-left-color:#c98a00}
+  .lim.near .head, .lim.near .head span, .lim.near .head b,
+  .lim.near .foot { color:#a66a00; }
 
   .warnbar{
     background:#fdecec; border:1px solid #f0c0c0; color:var(--danger);
@@ -388,6 +396,79 @@ window.addEventListener("error", function(ev){
     #termPanel { top: 52px; }
   }
 </style>
+<style>
+  /* ===== 新手引导 & 导入账单 ===== */
+  #guideCard { border-left: 4px solid #c9a227; }
+  #guideCard .ghead {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 8px; margin-bottom: 6px;
+  }
+  #guideCard .ghead b { font-size: 14px; }
+  #guideCard ol { margin: 6px 0 4px; padding-left: 20px; font-size: 13px; line-height: 1.85; }
+  #guideCard ol li b { color: #8a6a1f; }
+  #importCard .ihead { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  #importCard .ihead b { font-size: 14px; }
+  .tag-save {
+    font-size: 11px; color: #fff; border-radius: 999px; padding: 1px 9px;
+    background: linear-gradient(135deg, #0f6b4f, #c9a227);
+  }
+  #csvBtnBig { font-weight: 600; }
+  #csvHowBox summary { cursor: pointer; font-size: 13px; }
+  #csvHowBox[open] summary { color: #8a6a1f; }
+  .helpbtn {
+    position: fixed; right: 14px; bottom: 70px; z-index: 46;
+    width: 42px; height: 42px; border-radius: 50%;
+    font-size: 16px; line-height: 1; padding: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #0f6b4f, #c9a227);
+    color: #fff; border: 1px solid rgba(255,255,255,.35);
+    box-shadow: 0 6px 18px rgba(120,100,40,.3);
+    cursor: pointer; animation: none;
+  }
+  .helpbtn:hover { filter: brightness(1.08); }
+</style>
+<style>
+  /* ===== 账单导出步骤 & 限额设置强调 ===== */
+  #csvHowBox summary { font-weight: 600; font-size: 13px; }
+  #csvHowBox .howto { font-size: 13px; line-height: 1.8; margin-top: 6px; }
+  #csvHowBox .howto b { display: inline-block; margin-top: 6px; color: #8a6a1f; }
+  #csvHowBox .howto ol { margin: 4px 0 6px; padding-left: 20px; }
+
+  #settingsBox > summary {
+    list-style: none; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 12px 14px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(201,162,39,.18), rgba(15,107,79,.12));
+    border: 1px solid rgba(184,134,11,.5);
+    font-size: 14.5px; font-weight: 600; color: #3a2f18; cursor: pointer;
+    transition: transform .15s ease, box-shadow .2s ease;
+  }
+  #settingsBox > summary::-webkit-details-marker { display: none; }
+  #settingsBox > summary::before { content: "▸"; font-size: 11px; color: #8a6a1f; }
+  #settingsBox[open] > summary::before { content: "▾"; }
+  #settingsBox > summary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(120,100,40,.18);
+  }
+  #settingsBox > summary .lim-ico { font-size: 17px; }
+  #settingsBox > summary .lim-sub { font-size: 11px; color: #7d6f5a; font-weight: 400; }
+  #settingsBox > summary .lim-cur {
+    margin-left: auto; font-size: 12px; font-weight: 600; color: #0f6b4f;
+    background: rgba(255,255,255,.65); border-radius: 999px; padding: 2px 10px;
+  }
+  #settingsBox[open] > summary { margin-bottom: 10px; }
+</style>
+<style>
+  /* ===== 标题积雪（冬季） ===== */
+  html[data-season="winter"] h1 { position: relative; display: inline-block; }
+  html[data-season="winter"] h1::after {
+    content: "";
+    position: absolute;
+    left: -6px; right: -6px; top: -15px; height: 18px;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30' preserveAspectRatio='none'><path d='M0 24 L0 15 C6 8 13 8 17 12 C23 4 33 4 39 10 C45 2 59 2 65 9 C71 2 83 3 87 10 C95 4 107 6 113 13 L120 15 L120 24 L110 23 L108 29 L104 23 C90 21 70 24 55 23 L52 28 L49 22 C30 22 12 24 0 24 Z' fill='%23ffffff'/><path d='M0 24 L120 24 L120 26 L0 26 Z' fill='%23dbe9ff' opacity='.75'/></svg>") center / 100% 100% no-repeat;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(120,150,200,.35));
+  }
+</style>
 </head>
 <body>
 <div id="errbar" style="display:none;position:sticky;top:0;z-index:99;background:#fdecec;color:#a33;border:1px solid #f0c0c0;border-radius:4px;padding:10px 12px;font-size:13px;margin-bottom:10px"></div>
@@ -395,6 +476,19 @@ window.addEventListener("error", function(ev){
 <div class="wrap">
   <h1>记 一 笔</h1>
   <div class="lead">记下花了多少。日、周、月三档限额，超了会提醒你。</div>
+
+  <div class="card" id="guideCard">
+    <div class="ghead">
+      <b>👋 第一次来？三步就上手</b>
+      <button class="ghost tiny" id="guideClose">知道了</button>
+    </div>
+    <ol>
+      <li><b>记一笔</b>：填金额 → 选分类 → 点「记下」。按回车也行。</li>
+      <li><b>嫌麻烦？一键导入账单</b>：微信 / 支付宝导出的 CSV、Excel、ZIP 直接上传，自动识别金额和分类。</li>
+      <li><b>设个限额</b>：日 / 周 / 月限额，超了会在页面顶部提醒你。</li>
+    </ol>
+    <div class="hint" style="margin:0">数据只存在你这台设备的浏览器里；换手机或清缓存前，记得先备份。</div>
+  </div>
 
   <div id="overBar" class="warnbar" style="display:none"></div>
 
@@ -434,6 +528,45 @@ window.addEventListener("error", function(ev){
     <div class="status" id="status"></div>
   </div>
 
+  <div class="card" id="importCard">
+    <div class="ihead">
+      <b>一键导入账单</b>
+      <span class="tag-save">省事</span>
+    </div>
+    <div class="hint" style="margin:0 0 8px">
+      把微信 / 支付宝导出的账单文件直接传上来，自动识别、自动分类，不用一条条手输。
+    </div>
+    <div class="row" style="margin-top:0">
+      <button id="csvBtnBig">选择账单文件</button>
+      <button id="csvHow" class="ghost">怎么导出？</button>
+    </div>
+    <details id="csvHowBox" open>
+      <summary>📥 微信 / 支付宝 账单导出步骤</summary>
+      <div class="howto">
+        <b>微信</b>
+        <ol>
+          <li>我 → 服务 → 钱包 → 账单</li>
+          <li>点右上角「常见问题」→「下载账单」</li>
+          <li>用途选「用于个人对账」，选好时间范围</li>
+          <li>按页面提示验证（如果让你填邮箱就填，没提就等 APP 里的消息）</li>
+          <li>拿到 zip 后传到上面（解压密码也在收到的消息里）</li>
+        </ol>
+        <b>支付宝</b>
+        <ol>
+          <li>我的 → 账单</li>
+          <li>点右上角「···」→「开具交易流水证明」</li>
+          <li>用途选「用于个人对账」（导出 Excel / CSV）</li>
+          <li>选时间范围，按页面提示验证（若让填邮箱就填）</li>
+          <li>在邮件或 APP 消息里拿到 zip / xlsx / csv，直接上传</li>
+        </ol>
+        <div class="hint">不同版本入口略有差异；有的版本直接在 APP 里收账单，不用邮箱。找不到就在账单页搜「下载账单」。</div>
+      </div>
+    </details>
+    <div class="hint" style="margin-top:6px">
+      手机装了自动记账脚本后，支付宝付款还会自动记一笔（微信要通知弹出时才记得到）。
+    </div>
+  </div>
+
   <div class="card">
     <div style="font-size:13px;color:var(--sub);margin-bottom:4px">本月分类</div>
     <div id="cats"></div>
@@ -448,8 +581,13 @@ window.addEventListener("error", function(ev){
   </div>
 
   <div class="card">
-    <details id="settingsBox">
-      <summary>限额设置（日 / 周 / 月 / 分类）</summary>
+    <details id="settingsBox" class="limbox">
+      <summary>
+        <span class="lim-ico">💰</span>
+        <span class="lim-title">限额设置</span>
+        <span class="lim-sub">日 / 周 / 月 / 分类</span>
+        <span class="lim-cur" id="limCur">点开设置</span>
+      </summary>
       <div class="grid">
         <label>每日限额<input id="bDay" type="number" inputmode="decimal" step="1" min="0" placeholder="如 50"></label>
         <label>每周限额<input id="bWeek" type="number" inputmode="decimal" step="1" min="0" placeholder="如 300"></label>
@@ -478,7 +616,7 @@ window.addEventListener("error", function(ev){
         <input id="importFile" class="filehide" type="file" accept=".json,application/json">
       </div>
       <div class="row">
-        <button id="csvBtn" class="ghost tiny">导入账单（CSV / Excel / ZIP）</button>
+        <button id="csvBtn" class="ghost tiny" style="display:none">导入账单（CSV / Excel / ZIP）</button>
         <input id="csvFile" class="filehide" type="file" accept=".csv,.xlsx,.zip,text/csv,application/zip,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
       </div>
       <div class="row">
@@ -495,8 +633,10 @@ window.addEventListener("error", function(ev){
   </div>
 
   <div class="lead" style="text-align:center;font-size:11px;margin-top:4px">
-    v23 · 支持手机端自动记账</div>
+    v31 · 支持手机端自动记账</div>
 </div>
+
+<button id="helpBtn" class="helpbtn" title="使用说明">?</button>
 
 <script>
 const KEY = "money_v1";
@@ -587,6 +727,7 @@ function monthList(all, m){ return all.filter(x => String(x.date).slice(0, 7) ==
 function buildLimit(key, label, spent, cap){
   const el = $(key);
   if(!cap || cap <= 0){
+    el.className = "lim";
     el.innerHTML =
       '<div class="head"><span>' + label + '</span><span>未设限额</span></div>' +
       '<div class="foot">已花 ' + money(spent) + '</div>';
@@ -596,6 +737,7 @@ function buildLimit(key, label, spent, cap){
   const left = cap - spent;
   const over = spent > cap;
   const near = !over && pct >= 80;
+  el.className = "lim" + (over ? " over" : near ? " near" : "");
   el.innerHTML =
     '<div class="head"><span>' + label + '</span><span><b>' + money(spent) +
       '</b> / ' + money(cap) + '</span></div>' +
@@ -1491,6 +1633,7 @@ if(!storageOk){
   panel.querySelector('.tp-auto').addEventListener('click', function () { applyPreview(null); });
 
   function updateUI() {
+    document.documentElement.setAttribute("data-season", seasonOf(curIdx));
     if (previewIdx === null) {
       bMain.textContent = cur.name + ' · ' + seasonName(seasonOf(cur.idx));
       bSub.textContent = '距' + nxt.name + ' ' + daysToNext + ' 天';
@@ -1567,7 +1710,7 @@ if(!storageOk){
       c: pick(COLORS[season] || COLORS.winter),
       k: Math.random()
     };
-    p.r = season === 'winter' ? rnd(1.6, 4.2)
+    p.r = season === 'winter' ? rnd(1.4, 5.2)
         : season === 'spring' ? rnd(3, 8)
         : season === 'summer' ? rnd(2, 5.5)
         : rnd(3.5, 9);
@@ -1575,7 +1718,7 @@ if(!storageOk){
   }
 
   function initParts() {
-    var N = season === 'winter' ? 70 : season === 'spring' ? 50
+    var N = season === 'winter' ? 82 : season === 'spring' ? 50
           : season === 'summer' ? 42 : 65;
     parts = [];
     for (var j = 0; j < N; j++) parts.push(makeP(true));
@@ -1625,18 +1768,52 @@ if(!storageOk){
     ctx.restore();
   }
 
+  function drawSnowflake(p) {
+    var r = p.r * 1.25;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.beginPath();
+    for (var i = 0; i < 6; i++) {
+      var a0 = Math.PI / 3 * i - Math.PI / 2;
+      ctx.moveTo(0, 0);
+      ctx.lineTo(Math.cos(a0) * r, Math.sin(a0) * r);
+      ctx.moveTo(Math.cos(a0) * r * 0.55, Math.sin(a0) * r * 0.55);
+      ctx.lineTo(Math.cos(a0 + 0.55) * r * 0.8, Math.sin(a0 + 0.55) * r * 0.8);
+      ctx.moveTo(Math.cos(a0) * r * 0.55, Math.sin(a0) * r * 0.55);
+      ctx.lineTo(Math.cos(a0 - 0.55) * r * 0.8, Math.sin(a0 - 0.55) * r * 0.8);
+    }
+    ctx.lineCap = "round";
+    ctx.lineWidth = Math.max(0.5, r * 0.5);
+    ctx.strokeStyle = "rgba(120,150,205," + (p.a * 0.30) + ")";
+    ctx.stroke();
+    ctx.lineWidth = Math.max(0.35, r * 0.22);
+    ctx.strokeStyle = "rgba(255,255,255," + (p.a * 0.95) + ")";
+    ctx.stroke();
+    ctx.restore();
+  }
+
   function loop(t) {
     ctx.clearRect(0, 0, W, H);
     var s = season;
     for (var i = 0; i < parts.length; i++) {
       var p = parts[i];
       if (s === 'winter') {
-        p.y += p.s * 1.6;
-        p.x += Math.sin(t / 900 + p.ph) * 0.9 - 0.35;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, 6.283);
-        ctx.fillStyle = hexy(p.c, p.a * 0.85);
-        ctx.fill();
+        var depth = p.r / 5.0;
+        p.y += p.s * (0.7 + depth * 1.9);
+        p.x += Math.sin(t / 1200 + p.ph) * (0.5 + depth * 0.9) - (0.15 + depth * 0.35);
+        p.rot += p.vr * 0.5;
+        if (p.k < 0.38) {
+          var gg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 1.7);
+          gg.addColorStop(0, "rgba(255,255,255," + (p.a * 0.95) + ")");
+          gg.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.fillStyle = gg;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 1.7, 0, 6.283);
+          ctx.fill();
+        } else {
+          drawSnowflake(p);
+        }
       } else if (s === 'spring') {
         p.y += p.s * 0.85;
         p.x += Math.sin(t / 1100 + p.ph) * 1.4 + 0.45;
@@ -1683,6 +1860,69 @@ if(!storageOk){
   requestAnimationFrame(loop);
 })();
 </script>
+
+
+<script>
+/* ===== 新手引导 & 导入账单入口 ===== */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  var big = $("csvBtnBig");
+  if (big) big.onclick = function () { $("csvFile").click(); };
+
+  var how = $("csvHow");
+  if (how) how.onclick = function () {
+    var d = $("csvHowBox");
+    d.open = !d.open;
+    if (d.open) d.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
+  var guide = $("guideCard");
+  try {
+    if (localStorage.getItem("money_guide_v1") === "1" && guide) guide.style.display = "none";
+  } catch (e) {}
+
+  var close = $("guideClose");
+  if (close) close.onclick = function () {
+    if (guide) guide.style.display = "none";
+    try { localStorage.setItem("money_guide_v1", "1"); } catch (e) {}
+  };
+
+  var help = $("helpBtn");
+  if (help) help.onclick = function () {
+    if (guide) {
+      guide.style.display = "block";
+      guide.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+})();
+</script>
+
+
+<script>
+/* ===== 当前限额摘要 ===== */
+(function () {
+  function readBudget() {
+    try { return JSON.parse(localStorage.getItem("money_budget_v2") || "{}") || {}; }
+    catch (e) { return {}; }
+  }
+  function refreshLim() {
+    var el = document.getElementById("limCur");
+    if (!el) return;
+    var b = readBudget();
+    var parts = [];
+    if (Number(b.day) > 0) parts.push("日 ¥" + b.day);
+    if (Number(b.week) > 0) parts.push("周 ¥" + b.week);
+    if (Number(b.month) > 0) parts.push("月 ¥" + b.month);
+    el.textContent = parts.length ? parts.join(" · ") : "点开设置";
+  }
+  refreshLim();
+  var sb = document.getElementById("saveBudget");
+  if (sb) sb.addEventListener("click", function () { setTimeout(refreshLim, 60); });
+})();
+</script>
+
+
 
 </body>
 </html>
